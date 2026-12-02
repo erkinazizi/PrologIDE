@@ -1,0 +1,94 @@
+{
+  "name": "prolog-studio",
+  "productName": "Prolog Studio",
+  "version": "0.1.0",
+  "description": "A small VS Code-style IDE for SWI-Prolog on macOS",
+  "author": "Erkin Azizi",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --universal",
+    "dist:unsigned": "electron-builder --mac --universal -c.mac.notarize=false -c.mac.identity=-",
+    "dist:dir": "electron-builder --mac --dir"
+  },
+  "dependencies": {
+    "monaco-editor": "0.52.2"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.erkin.prologstudio",
+    "productName": "Prolog Studio",
+    "files": [
+      "src/**/*",
+      "node_modules/monaco-editor/min/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "prolog",
+        "to": "prolog"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": true,
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Copyright © 2026 Erkin Azizi"
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "pl",
+          "pro",
+          "prolog"
+        ],
+        "name": "Prolog Source",
+        "role": "Editor"
+      }
+    ],
+    "copyright": "Copyright © 2026 Erkin Azizi",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "dmg": {
+      "title": "Prolog Studio ${version}",
+      "artifactName": "Prolog-Studio-${version}-mac.${ext}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

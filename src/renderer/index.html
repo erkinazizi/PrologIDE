@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; worker-src 'self' blob: data:;">
+  <title>Prolog Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="../../node_modules/monaco-editor/min/vs/editor/editor.main.css">
+</head>
+<body>
+  <div id="app">
+    <!-- title bar (drag region) -->
+    <header id="titlebar">
+      <div class="title-spacer"></div>
+      <div id="title">Prolog Studio</div>
+      <div class="title-actions">
+        <button class="tb-btn" id="btn-run" title="Consult file (⌘R)"><span class="ico">▶</span> Run</button>
+        <button class="tb-btn" id="btn-stop" title="Stop (⌘.)"><span class="ico">■</span></button>
+        <button class="tb-btn" id="btn-restart" title="Restart Prolog (⇧⌘R)"><span class="ico">↻</span></button>
+      </div>
+    </header>
+
+    <div id="main">
+      <!-- sidebar -->
+      <aside id="sidebar">
+        <div class="side-head">
+          <span id="folder-name">EXPLORER</span>
+          <div class="side-actions">
+            <button class="icon-btn" id="btn-new-file" title="New file in folder">＋</button>
+            <button class="icon-btn" id="btn-refresh" title="Refresh">↻</button>
+            <button class="icon-btn" id="btn-open-folder" title="Open folder (⇧⌘O)">📂</button>
+          </div>
+        </div>
+        <div id="tree"><div class="tree-empty">
+          <p>No folder open.</p>
+          <button class="primary" id="btn-open-folder-2">Open Folder</button>
+        </div></div>
+        <div class="side-head small"><span>OUTLINE</span></div>
+        <div id="outline"></div>
+      </aside>
+      <div class="resizer v" id="resize-side"></div>
+
+      <!-- editor + console -->
+      <section id="center">
+        <div id="tabs"></div>
+        <div id="editor-wrap">
+          <div id="editor"></div>
+          <div id="welcome">
+            <div class="welcome-inner">
+              <div class="logo">?-</div>
+              <h1>Prolog Studio</h1>
+              <p class="sub">A small IDE for SWI-Prolog</p>
+              <div class="welcome-actions">
+                <button class="primary" id="w-new">New File</button>
+                <button id="w-open">Open File…</button>
+                <button id="w-folder">Open Folder…</button>
+                <button id="w-sample">Open Example</button>
+              </div>
+              <table class="keys">
+                <tr><td>⌘R</td><td>Consult (load) the current file</td></tr>
+                <tr><td>Enter</td><td>Run the query typed in the console</td></tr>
+                <tr><td>; &nbsp;or&nbsp; ⌘;</td><td>Next answer</td></tr>
+                <tr><td>. &nbsp;or&nbsp; ⌘.</td><td>Stop the query</td></tr>
+                <tr><td>⌘Enter</td><td>Run selected text as a query</td></tr>
+                <tr><td>⌘/</td><td>Toggle comment</td></tr>
+                <tr><td>⌘J</td><td>Show / hide console</td></tr>
+                <tr><td>⌘ click</td><td>Go to definition</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="resizer h" id="resize-console"></div>
+        <div id="console">
+          <div class="console-head">
+            <span class="console-title">CONSOLE</span>
+            <span id="problems-count" class="pill" title="Problems"></span>
+            <div class="console-actions">
+              <button class="icon-btn" id="btn-next" title="Next answer (;)" disabled>;&nbsp;next</button>
+              <button class="icon-btn" id="btn-done" title="Stop query (.)" disabled>.&nbsp;done</button>
+              <button class="icon-btn" id="btn-clear" title="Clear (⌘K)">clear</button>
+            </div>
+          </div>
+          <div id="output" tabindex="-1"></div>
+          <div id="prompt-row">
+            <span id="prompt-label">?-</span>
+            <input id="query" spellcheck="false" autocomplete="off" placeholder="Type a query, e.g. member(X, [a,b,c]).">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer id="statusbar">
+      <span id="st-prolog" class="st-item"><span class="dot"></span><span id="st-prolog-text">Starting Prolog…</span></span>
+      <span id="st-problems" class="st-item"></span>
+      <span class="st-spacer"></span>
+      <span id="st-pos" class="st-item"></span>
+      <span id="st-lang" class="st-item">Prolog</span>
+      <span id="st-enc" class="st-item">UTF-8</span>
+    </footer>
+  </div>
+
+  <div id="setup" hidden>
+    <div class="setup-card">
+      <div class="logo">?-</div>
+      <h2>One more step: install SWI-Prolog</h2>
+      <p class="sub">Prolog Studio is the editor — it needs SWI-Prolog (free) to run your programs.
+        It wasn't found on this Mac.</p>
+      <div class="setup-option">
+        <div class="opt-title">Option 1 — Download the installer <span class="tag">easiest</span></div>
+        <p>Download SWI-Prolog for macOS, open the .dmg and drag <b>SWI-Prolog</b> into Applications.</p>
+        <button class="primary" id="setup-download">Open swi-prolog.org download page</button>
+      </div>
+      <div class="setup-option">
+        <div class="opt-title">Option 2 — Homebrew</div>
+        <p>If you use Homebrew, run this in Terminal:</p>
+        <div class="cmd"><code>brew install swi-prolog</code><button id="setup-copy">Copy</button></div>
+      </div>
+      <div class="setup-actions">
+        <button class="primary" id="setup-retry">I've installed it — check again</button>
+        <button id="setup-locate">Locate swipl…</button>
+        <button id="setup-later">Later</button>
+      </div>
+      <p class="setup-note" id="setup-note"></p>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="prolog-lang.js"></script>
+  <script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

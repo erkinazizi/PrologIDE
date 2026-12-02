@@ -1,0 +1,53 @@
+# Builds the macOS installer on GitHub's Mac machines.
+# Push a tag like v0.1.0 to publish a GitHub Release with the .dmg attached,
+# or run it by hand from the Actions tab.
+name: Build macOS installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build, sign and notarize
+        env:
+          # Developer ID Application certificate exported as .p12, then base64-encoded
+          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$CSC_LINK" ]; then
+            echo "::warning::No signing secrets set — building an UNSIGNED dmg (macOS will warn users)."
+            npm run dist:unsigned -- --publish never
+          else
+            npm run dist -- --publish never
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prolog-Studio-mac
+          path: dist/*.dmg
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.dmg
+          generate_release_notes: true
