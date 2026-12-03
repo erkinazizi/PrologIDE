@@ -15,9 +15,9 @@ jobs:
   mac:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -35,6 +35,9 @@ jobs:
         run: |
           if [ -z "$CSC_LINK" ]; then
             echo "::warning::No signing secrets set — building an UNSIGNED dmg (macOS will warn users)."
+            # Missing secrets arrive as empty strings; electron-builder would
+            # treat an empty CSC_LINK as a certificate path, so remove them.
+            unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
             npm run dist:unsigned -- --publish never
           else
             npm run dist -- --publish never
@@ -47,7 +50,15 @@ jobs:
 
       - name: Attach to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*.dmg
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 \
+            || gh release create "$TAG" --title "Prolog Studio ${TAG#v}" --generate-notes
+          # A .dmg uploaded by hand (e.g. a signed local build) is kept as is.
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -q '\.dmg$'; then
+            echo "Release $TAG already has a .dmg — leaving it alone."
+          else
+            gh release upload "$TAG" dist/*.dmg
+          fi
