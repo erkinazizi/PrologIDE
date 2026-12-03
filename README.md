@@ -5,6 +5,15 @@
 <h1 align="center">Prolog Studio</h1>
 
 <p align="center">
+  <b>English</b> ·
+  <a href="README.fa.md">فارسی</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.az.md">Azərbaycanca</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.de.md">Deutsch</a>
+</p>
+
+<p align="center">
   A small, VS Code-style IDE for <a href="https://www.swi-prolog.org/">SWI-Prolog</a> on macOS.
 </p>
 
@@ -68,20 +77,6 @@
 | ↑ / ↓ (console) | Query history |
 
 While a query is running, the console prompt changes to `|:`. Whatever you type there goes to your program's `read/1`.
-
----
-
-## راهنمای فارسی
-
-**Prolog Studio** یک محیط برنامه‌نویسی ساده و شبیه VS Code برای زبان پرولوگ (SWI-Prolog) روی مک است.
-
-**نصب:**
-۱. فایل `Prolog-Studio-0.1.0-mac.dmg` را از [صفحهٔ Releases](https://github.com/erkinazizi/PrologIDE/releases/latest) دانلود کنید.
-۲. فایل را باز کنید و **Prolog Studio** را به پوشهٔ **Applications** بکشید.
-۳. بار اول macOS اجازهٔ اجرا نمی‌دهد. به **System Settings ▸ Privacy & Security** بروید و **Open Anyway** را بزنید.
-۴. اگر SWI-Prolog نصب نیست، از [swi-prolog.org](https://www.swi-prolog.org/download/stable) دانلودش کنید یا در Terminal بزنید: `brew install swi-prolog`
-
-**استفاده:** فایل `.pl` را باز کنید، با **⌘R** آن را بارگذاری کنید، و در کنسول پایین query بنویسید و Enter بزنید. برای جواب بعدی `;` و برای پایان `.` را بزنید.
 
 ---
 
