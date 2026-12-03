@@ -36,11 +36,11 @@
 - **Autovervollständigung und Doku**: eigene Prädikate und die eingebauten Prädikate von SWI-Prolog, mit Signatur und kurzer Erklärung beim Darüberfahren
 - **Explorer und Gliederung**: Ordner öffnen, zu jedem Prädikat springen, mit ⌘-Klick zur Definition
 - **Sicheres Stoppen**: ⌘. beendet eine Endlosschleife, startet Prolog neu und lädt deine Datei wieder
-- **Einrichtungsbildschirm**: Ist SWI-Prolog noch nicht installiert, zeigt die App, wie du es bekommst
+- **SWI-Prolog eingebaut**: Die App bringt SWI-Prolog 11 mit, du musst nichts weiter installieren
 
 ## Installation
 
-1. Lade **Prolog-Studio-0.1.0-mac.dmg** aus dem [neuesten Release](https://github.com/erkinazizi/PrologIDE/releases/latest) herunter.
+1. Lade **Prolog-Studio-…-mac.dmg** aus dem [neuesten Release](https://github.com/erkinazizi/PrologIDE/releases/latest) herunter.
 2. Öffne die Datei und ziehe **Prolog Studio** in den Ordner **Programme** (Applications).
 3. **Erster Start:** Diese Version ist noch nicht von Apple beglaubigt (notarisiert), deshalb blockiert macOS sie beim ersten Mal.
    Öffne **Systemeinstellungen ▸ Datenschutz & Sicherheit**, scrolle nach unten und klicke auf **Dennoch öffnen**.
@@ -50,11 +50,8 @@
    xattr -dr com.apple.quarantine "/Applications/Prolog Studio.app"
    ```
    </details>
-4. Installiere **SWI-Prolog** (kostenlos), falls noch nicht vorhanden: von [swi-prolog.org](https://www.swi-prolog.org/download/stable) herunterladen oder ausführen:
-   ```bash
-   brew install swi-prolog
-   ```
-   Prolog Studio findet es automatisch. Falls nicht, nutze **Run ▸ Choose swipl Executable…**
+4. Das war's. **SWI-Prolog ist in der App enthalten**, du musst nichts weiter installieren.
+   <sub>Version 0.1.0 enthält es noch nicht: Dort installierst du es mit `brew install swi-prolog` oder von [swi-prolog.org](https://www.swi-prolog.org/download/stable).</sub>
 
 ## Erste Schritte
 

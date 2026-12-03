@@ -36,11 +36,11 @@
 - **Avtomatik tamamlama və izahlar**: öz predikatlarınız və SWI-Prolog-un daxili predikatları, üzərinə gələndə qısa izahla
 - **Fayl siyahısı və struktur (outline)**: qovluq açın, istənilən predikata keçin, ⌘ + klik ilə tərifinə gedin
 - **Təhlükəsiz dayandırma**: ⌘. sonsuz dövrəni dayandırır, Prolog-u yenidən başladır və faylınızı yenidən yükləyir
-- **Quraşdırma ekranı**: SWI-Prolog quraşdırılmayıbsa, proqram onu necə quraşdıracağınızı göstərir
+- **SWI-Prolog daxildir**: proqram SWI-Prolog 11 ilə birlikdə gəlir, başqa heç nə quraşdırmaq lazım deyil
 
 ## Quraşdırma
 
-1. **Prolog-Studio-0.1.0-mac.dmg** faylını [son buraxılışdan](https://github.com/erkinazizi/PrologIDE/releases/latest) yükləyin.
+1. **Prolog-Studio-…-mac.dmg** faylını [son buraxılışdan](https://github.com/erkinazizi/PrologIDE/releases/latest) yükləyin.
 2. Faylı açın və **Prolog Studio**-nu **Applications** qovluğuna sürüşdürün.
 3. **İlk açılış:** bu versiya hələ Apple tərəfindən təsdiqlənmədiyi (notarize) üçün macOS ilk dəfə onun açılmasının qarşısını alır.
    **System Settings ▸ Privacy & Security** bölməsinə keçin, aşağı sürüşdürün və **Open Anyway** düyməsinə basın.
@@ -50,11 +50,8 @@
    xattr -dr com.apple.quarantine "/Applications/Prolog Studio.app"
    ```
    </details>
-4. Əgər yoxdursa, **SWI-Prolog**-u (pulsuz) quraşdırın: [swi-prolog.org](https://www.swi-prolog.org/download/stable) saytından yükləyin və ya bunu işə salın:
-   ```bash
-   brew install swi-prolog
-   ```
-   Prolog Studio onu avtomatik tapır. Tapmasa, **Run ▸ Choose swipl Executable…** menyusundan istifadə edin.
+4. Vəssalam. **SWI-Prolog proqramın içindədir**, başqa heç nə quraşdırmağa ehtiyac yoxdur.
+   <sub>0.1.0 versiyasında hələ daxil deyil: orada onu `brew install swi-prolog` ilə və ya [swi-prolog.org](https://www.swi-prolog.org/download/stable) saytından quraşdırın.</sub>
 
 ## Başlanğıc
 

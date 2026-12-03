@@ -1,5 +1,7 @@
 node_modules/
 dist/
+vendor/
+build/cache/
 .DS_Store
 .env.signing
 *.p12

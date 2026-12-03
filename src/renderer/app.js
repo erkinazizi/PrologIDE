@@ -618,7 +618,7 @@ function wireProlog() {
       setMore(false);
       if (!state.builtins.length) loadBuiltins();
       if (state.restarting) printLine(`% Prolog restarted.`, 'info');
-      else printLine(`% SWI-Prolog ${st.version} ready  (${st.swipl})`, 'info');
+      else printLine(`% SWI-Prolog ${st.version} ready${st.bundled ? '' : `  (${st.swipl})`}`, 'info');
       state.restarting = false;
       if (state.reconsultOnReady && state.lastConsulted) {
         state.reconsultOnReady = false;

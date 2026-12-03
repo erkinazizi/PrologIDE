@@ -1,15 +1,19 @@
 {
   "name": "prolog-studio",
   "productName": "Prolog Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A small VS Code-style IDE for SWI-Prolog on macOS",
   "author": "Erkin Azizi",
   "license": "MIT",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "fetch-swipl": "bash scripts/fetch-swipl.sh",
+    "predist": "npm run fetch-swipl",
     "dist": "electron-builder --mac --universal",
+    "predist:unsigned": "npm run fetch-swipl",
     "dist:unsigned": "electron-builder --mac --universal -c.mac.notarize=false -c.mac.identity=-",
+    "predist:dir": "npm run fetch-swipl",
     "dist:dir": "electron-builder --mac --dir"
   },
   "dependencies": {
@@ -31,6 +35,10 @@
       {
         "from": "prolog",
         "to": "prolog"
+      },
+      {
+        "from": "vendor/swipl",
+        "to": "swipl"
       }
     ],
     "mac": {
@@ -52,7 +60,8 @@
       "minimumSystemVersion": "12.0",
       "extendInfo": {
         "NSHumanReadableCopyright": "Copyright © 2026 Erkin Azizi"
-      }
+      },
+      "x64ArchFiles": "Contents/Resources/swipl/**"
     },
     "fileAssociations": [
       {

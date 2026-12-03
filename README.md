@@ -36,11 +36,11 @@
 - **Autocomplete and docs**: your own predicates plus SWI-Prolog built-ins, with signatures and short explanations on hover
 - **Explorer and outline**: open a folder, jump to any predicate, ⌘-click to go to a definition
 - **Safe stop**: ⌘. stops an infinite loop, restarts Prolog and reloads your file
-- **Setup screen**: if SWI-Prolog isn't installed yet, the app tells you how to get it
+- **SWI-Prolog built in**: the app comes with SWI-Prolog 11, so there is nothing else to install
 
 ## Install
 
-1. Download **Prolog-Studio-0.1.0-mac.dmg** from the [latest release](https://github.com/erkinazizi/PrologIDE/releases/latest).
+1. Download **Prolog-Studio-…-mac.dmg** from the [latest release](https://github.com/erkinazizi/PrologIDE/releases/latest).
 2. Open it and drag **Prolog Studio** into **Applications**.
 3. **First launch:** this version isn't notarized by Apple yet, so macOS blocks it the first time.
    Open **System Settings ▸ Privacy & Security**, scroll down and click **Open Anyway**.
@@ -50,12 +50,8 @@
    xattr -dr com.apple.quarantine "/Applications/Prolog Studio.app"
    ```
    </details>
-4. Install **SWI-Prolog** (free) if you don't have it. Either download it from
-   [swi-prolog.org](https://www.swi-prolog.org/download/stable) or run:
-   ```bash
-   brew install swi-prolog
-   ```
-   Prolog Studio finds it automatically. If it doesn't, use **Run ▸ Choose swipl Executable…**
+4. That's it. **SWI-Prolog is included** in the app, so you don't need to install anything else.
+   <sub>Version 0.1.0 doesn't include it yet: there, install it with `brew install swi-prolog` or from [swi-prolog.org](https://www.swi-prolog.org/download/stable).</sub>
 
 ## Getting started
 
@@ -92,6 +88,8 @@ npm start
 
 ### Building the installer
 
+Every build command first runs `npm run fetch-swipl`. It downloads the official SWI-Prolog macOS package (version and SHA-256 are pinned in `scripts/fetch-swipl.sh`), checks it and unpacks it into `vendor/swipl`, which ships inside the app as `Resources/swipl`. `npm start` uses that copy too once it exists. Otherwise it falls back to a SWI-Prolog installed on the Mac.
+
 Keep the project **outside Desktop and Documents**. iCloud syncing adds file attributes there that break code signing.
 
 | Command | Result |
@@ -120,9 +118,12 @@ src/preload.js          the small API the window is allowed to use
 src/renderer/           editor UI: Monaco, tabs, explorer, console
 samples/family.pl       example program
 scripts/build-mac.sh    signed + notarized build
+scripts/fetch-swipl.sh  downloads SWI-Prolog to bundle inside the app
 build/                  app icon and macOS entitlements
 ```
 
 ## License
 
 [MIT](LICENSE) © 2026 Erkin Azizi
+
+The app bundles [SWI-Prolog](https://www.swi-prolog.org/), which is distributed under the BSD-2-Clause license. Its license file is included in the app.

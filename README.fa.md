@@ -34,11 +34,11 @@
 - **تکمیل خودکار و راهنما**: پیشنهاد predicateهای خودتان و predicateهای داخلی SWI-Prolog، همراه با توضیح کوتاه وقتی موس را روی آن‌ها نگه می‌دارید
 - **فهرست فایل‌ها و Outline**: یک پوشه را باز کنید، به هر predicate بپرید، با ⌘ و کلیک به تعریف آن بروید
 - **توقف امن**: با ⌘. یک حلقهٔ بی‌پایان متوقف می‌شود و فایل شما دوباره بارگذاری می‌شود
-- **صفحهٔ راه‌اندازی**: اگر SWI-Prolog نصب نباشد، برنامه راه نصبش را نشان می‌دهد
+- **SWI-Prolog داخل برنامه**: برنامه همراه با SWI-Prolog 11 عرضه می‌شود و لازم نیست چیز دیگری نصب کنید
 
 ## نصب
 
-۱. فایل **Prolog-Studio-0.1.0-mac.dmg** را از [آخرین نسخه (Release)](https://github.com/erkinazizi/PrologIDE/releases/latest) دانلود کنید.
+۱. فایل **Prolog-Studio-…-mac.dmg** را از [آخرین نسخه (Release)](https://github.com/erkinazizi/PrologIDE/releases/latest) دانلود کنید.
 
 ۲. فایل را باز کنید و **Prolog Studio** را به پوشهٔ **Applications** بکشید.
 
@@ -53,17 +53,9 @@ xattr -dr com.apple.quarantine "/Applications/Prolog Studio.app"
 
 </div>
 
-۴. اگر **SWI-Prolog** (رایگان) را ندارید، آن را از [swi-prolog.org](https://www.swi-prolog.org/download/stable) دانلود کنید یا در Terminal بزنید:
+۴. همین! **SWI-Prolog داخل خود برنامه است** و لازم نیست چیز دیگری نصب کنید.
 
-<div dir="ltr">
-
-```bash
-brew install swi-prolog
-```
-
-</div>
-
-Prolog Studio آن را خودکار پیدا می‌کند. اگر پیدا نکرد، از منوی **Run ▸ Choose swipl Executable…** آدرسش را بدهید.
+<sub>نسخهٔ 0.1.0 هنوز آن را ندارد: در آن نسخه SWI-Prolog را با `brew install swi-prolog` یا از [swi-prolog.org](https://www.swi-prolog.org/download/stable) نصب کنید.</sub>
 
 ## شروع کار
 

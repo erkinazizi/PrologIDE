@@ -24,26 +24,45 @@ function saveSettings() {
 }
 
 // ---------------------------------------------------------------- find swipl
-function findSwipl() {
-  if (settings.swiplPath && fs.existsSync(settings.swiplPath)) return settings.swiplPath;
+// SWI-Prolog ships inside the app (vendor/swipl → Resources/swipl), laid out
+// like the official installer: Applications/swipl-win.app + Library/Frameworks.
+function bundledSwipl() {
+  const root = app.isPackaged
+    ? path.join(process.resourcesPath, 'swipl')
+    : path.join(__dirname, '..', 'vendor', 'swipl');
+  const exe = path.join(root, 'Applications', 'swipl-win.app', 'Contents', 'MacOS', 'swipl');
+  const home = path.join(root, 'Library', 'Frameworks', 'swipl.framework', 'Versions', 'A', 'Resources', 'swipl');
+  if (fs.existsSync(exe) && fs.existsSync(home)) return { exe, home, bundled: true };
+  return null;
+}
+
+function systemSwipl() {
   const candidates = [
     '/opt/homebrew/bin/swipl',
     '/usr/local/bin/swipl',
     '/Applications/SWI-Prolog.app/Contents/MacOS/swipl',
+    '/Applications/swipl-win.app/Contents/MacOS/swipl',
     path.join(os.homedir(), 'Applications/SWI-Prolog.app/Contents/MacOS/swipl'),
     '/opt/local/bin/swipl',
     '/usr/bin/swipl',
   ];
-  for (const c of candidates) if (fs.existsSync(c)) return c;
+  for (const c of candidates) if (fs.existsSync(c)) return { exe: c };
   // Apps started from Finder don't get the shell PATH, so ask a login shell.
   for (const sh of [process.env.SHELL, '/bin/zsh', '/bin/bash']) {
     if (!sh || !fs.existsSync(sh)) continue;
     try {
       const out = execFileSync(sh, ['-lc', 'command -v swipl'], { encoding: 'utf8', timeout: 4000 }).trim();
-      if (out && fs.existsSync(out)) return out;
+      if (out && fs.existsSync(out)) return { exe: out };
     } catch { /* try next */ }
   }
   return null;
+}
+
+// Order: a swipl the user picked by hand, then the built-in one, then any
+// SWI-Prolog installed on the Mac.
+function findSwipl() {
+  if (settings.swiplPath && fs.existsSync(settings.swiplPath)) return { exe: settings.swiplPath };
+  return bundledSwipl() || systemSwipl();
 }
 
 const bridgePath = () => app.isPackaged
@@ -69,15 +88,21 @@ class PrologBridge {
 
   start() {
     this.stop();
-    this.swipl = findSwipl();
-    if (!this.swipl) {
+    const found = findSwipl();
+    if (!found) {
+      this.swipl = null;
       this.send('prolog:status', { state: 'missing' });
       return false;
     }
+    this.swipl = found.exe;
+    this.bundled = !!found.bundled;
     const env = { ...process.env, LANG: process.env.LANG || 'en_US.UTF-8', LC_ALL: process.env.LC_ALL || 'en_US.UTF-8' };
     // Make sure a Homebrew swipl can find its own helpers.
     env.PATH = ['/opt/homebrew/bin', '/usr/local/bin', env.PATH || ''].join(':');
-    const proc = spawn(this.swipl, ['-q', bridgePath()], { env, cwd: settings.lastFolder || os.homedir() });
+    if (found.home) env.SWI_HOME_DIR = found.home;
+    else delete env.SWI_HOME_DIR;
+    const cwd = settings.lastFolder && fs.existsSync(settings.lastFolder) ? settings.lastFolder : os.homedir();
+    const proc = spawn(this.swipl, ['-q', bridgePath()], { env, cwd });
     this.proc = proc;
     this.buf = '';
     this.version = null;
@@ -128,7 +153,7 @@ class PrologBridge {
       try { msg = JSON.parse(line); } catch { continue; }
       if (msg.event === 'ready') {
         this.version = msg.version;
-        this.send('prolog:status', { state: 'ready', version: formatVersion(msg.version), swipl: this.swipl });
+        this.send('prolog:status', { state: 'ready', version: formatVersion(msg.version), swipl: this.bundled ? 'built-in' : this.swipl, bundled: this.bundled });
       } else if (msg.id && this.pending.has(msg.id)) {
         const { resolve } = this.pending.get(msg.id);
         this.pending.delete(msg.id);
@@ -251,6 +276,7 @@ function buildMenu() {
         { label: 'Restart Prolog', accelerator: 'CmdOrCtrl+Shift+R', click: () => menuSend('restart') },
         { type: 'separator' },
         { label: 'Choose swipl Executable…', click: () => chooseSwipl() },
+        { label: 'Use Built-in SWI-Prolog', click: () => { settings.swiplPath = ''; saveSettings(); prolog.start(); } },
       ],
     },
     {
