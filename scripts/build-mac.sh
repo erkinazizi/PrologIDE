@@ -21,7 +21,7 @@ fi
 
 # 1. signing certificate
 IDENTITY=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 || true)
-if [[ -z "$IDENTITY" ]]; then
+if [[ -z "${IDENTITY}" ]]; then
   cat <<'MSG'
 ✗ No "Developer ID Application" certificate in your keychain.
   Create one: Xcode ▸ Settings ▸ Accounts ▸ (your team) ▸ Manage Certificates ▸ + ▸ Developer ID Application
@@ -29,7 +29,7 @@ if [[ -z "$IDENTITY" ]]; then
 MSG
   exit 1
 fi
-echo "▸ Signing with: $(echo "$IDENTITY" | sed 's/.*"\(.*\)"/\1/')"
+echo "▸ Signing with: $(echo "${IDENTITY}" | sed 's/.*"\(.*\)"/\1/')"
 
 # 2. notarization credentials (kept in .env.signing, which is git-ignored)
 [[ -f .env.signing ]] && set -a && source .env.signing && set +a
@@ -40,9 +40,9 @@ if [[ -z "${APPLE_ID:-}" || -z "${APPLE_TEAM_ID:-}" || -z "${APPLE_APP_SPECIFIC_
   read -rp "  Team ID (10 characters, developer.apple.com ▸ Membership): " APPLE_TEAM_ID
   read -rsp "  App-specific password: " APPLE_APP_SPECIFIC_PASSWORD; echo
   read -rp "  Save these in .env.signing for next time? [y/N] " SAVE
-  if [[ "$SAVE" =~ ^[Yy]$ ]]; then
+  if [[ "${SAVE}" =~ ^[Yy]$ ]]; then
     printf 'APPLE_ID=%q\nAPPLE_TEAM_ID=%q\nAPPLE_APP_SPECIFIC_PASSWORD=%q\n' \
-      "$APPLE_ID" "$APPLE_TEAM_ID" "$APPLE_APP_SPECIFIC_PASSWORD" > .env.signing
+      "${APPLE_ID}" "${APPLE_TEAM_ID}" "$APPLE_APP_SPECIFIC_PASSWORD" > .env.signing
     chmod 600 .env.signing
   fi
   export APPLE_ID APPLE_TEAM_ID APPLE_APP_SPECIFIC_PASSWORD
@@ -53,8 +53,8 @@ npm run dist -- --publish never
 
 DMG=$(ls -t dist/*.dmg | head -1)
 echo "▸ Checking the result…"
-xcrun stapler validate "$DMG" || true
+xcrun stapler validate "${DMG}" || true
 spctl -a -vv -t install "dist/mac-universal/Prolog Studio.app" || true
 echo
-echo "✓ Ready to share: $DMG ($(du -h "$DMG" | cut -f1))"
-open -R "$DMG"
+echo "✓ Ready to share: ${DMG} ($(du -h "${DMG}" | cut -f1))"
+open -R "${DMG}"
